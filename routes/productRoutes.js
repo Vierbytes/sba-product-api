@@ -28,6 +28,9 @@ router.get('/:id', async (req, res) => {
 
     res.json(product);
   } catch (error) {
+    if (error.name === 'CastError') {
+      return res.status(404).json({ message: 'Product not found' });
+    }
     res.status(500).json({ message: error.message });
   }
 });
