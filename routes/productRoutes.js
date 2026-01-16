@@ -4,7 +4,7 @@ const Product = require('../models/Product');
 
 router.get('/', async (req, res) => {
   try {
-    const { category, minPrice, maxPrice } = req.query;
+    const { category, minPrice, maxPrice, sortBy } = req.query;
 
     const filter = {};
 
@@ -22,7 +22,13 @@ router.get('/', async (req, res) => {
       }
     }
 
-    const products = await Product.find(filter);
+    let sort = {};
+    if (sortBy) {
+      const [field, order] = sortBy.split('_');
+      sort[field] = order === 'asc' ? 1 : -1;
+    }
+
+    const products = await Product.find(filter).sort(sort);
     res.json({ products });
   } catch (error) {
     res.status(500).json({ message: error.message });
