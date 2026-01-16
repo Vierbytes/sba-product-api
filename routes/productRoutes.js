@@ -4,7 +4,15 @@ const Product = require('../models/Product');
 
 router.get('/', async (req, res) => {
   try {
-    const products = await Product.find({});
+    const { category } = req.query;
+
+    const filter = {};
+
+    if (category) {
+      filter.category = category;
+    }
+
+    const products = await Product.find(filter);
     res.json({ products });
   } catch (error) {
     res.status(500).json({ message: error.message });
