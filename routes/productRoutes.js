@@ -4,12 +4,22 @@ const Product = require('../models/Product');
 
 router.get('/', async (req, res) => {
   try {
-    const { category } = req.query;
+    const { category, minPrice, maxPrice } = req.query;
 
     const filter = {};
 
     if (category) {
       filter.category = category;
+    }
+
+    if (minPrice || maxPrice) {
+      filter.price = {};
+      if (minPrice) {
+        filter.price.$gte = Number(minPrice);
+      }
+      if (maxPrice) {
+        filter.price.$lte = Number(maxPrice);
+      }
     }
 
     const products = await Product.find(filter);
