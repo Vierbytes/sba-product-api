@@ -37,7 +37,17 @@ router.get('/', async (req, res) => {
       .skip(skip)
       .limit(limitNum);
 
-    res.json({ products });
+    const total = await Product.countDocuments(filter);
+
+    res.json({
+      products,
+      pagination: {
+        currentPage: pageNum,
+        totalPages: Math.ceil(total / limitNum),
+        totalProducts: total,
+        productsPerPage: limitNum
+      }
+    });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
