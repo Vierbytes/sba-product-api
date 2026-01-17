@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Product = require('../models/Product');
 
+// IMPORTANT: This route must come BEFORE the /:id route
 router.get('/', async (req, res) => {
   try {
     const { category, minPrice, maxPrice, sortBy, page = 1, limit = 10 } = req.query;
